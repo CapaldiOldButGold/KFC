@@ -4,32 +4,91 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RestaurantMenu.Core.Entities
-{
-    public class Dish
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public decimal Price { get; set; }
-        public int Grams { get; set; }
-        public DishCategory Category { get; set; }
-        public  Country country { get; set; }
 
-    }
-
-    public enum DishCategory
+namespace Model
+{ 
+    public class Logic
     {
-        Breakfast,
-        Salad,
-        MainCourse,
-        Dessert,
-        Drink
-    }
-    public enum Country
-    {
-        Russian,
-        Italian,
-        Eastern
-    }
+        private List<Dish> _dishes = new List<Dish>();
+        private int _nextId = 1;
 
+        public Dish CreateDish(string name, decimal price, int grams, DishCategory category, Country country)
+        {
+            var dish = new Dish
+            {
+                Id = _nextId++,
+                Name = name,
+                Price = price,
+                Grams = grams,
+                Category = category,
+                country = country
+            };
+
+            _dishes.Add(dish);
+            return dish;
+        }
+
+        public List<Dish> GetAllDishes()
+        {
+            return new List<Dish>(_dishes);
+        }
+
+        public Dish GetDishById(int id)
+        {
+            return _dishes.FirstOrDefault(d => d.Id == id);
+        }
+
+        // 3. ИЗМЕНЕНИЕ сущности
+        public bool UpdateDish(int id, string name, decimal price, int grams, DishCategory category, Country country)
+        {
+            var dish = GetDishById(id);
+            if (dish == null)
+                return false;
+
+            dish.Name = name;
+            dish.Price = price;
+            dish.Grams = grams;
+            dish.Category = category;
+            dish.country = country;
+
+            return true;
+        }
+
+        // 4. УДАЛЕНИЕ сущности
+        public bool DeleteDish(int id)
+        {
+            var dish = GetDishById(id);
+            if (dish == null)
+                return false;
+
+            _dishes.Remove(dish);
+            return true;
+        }
+
+        // 5. БИЗНЕС-ФУНКЦИИ
+        public List<Dish> GetDishesByCategory(DishCategory category)
+        {
+            return _dishes.Where(d => d.Category == category).ToList();
+        }
+
+        public List<Dish> GetDishesByCountry(Country country)
+        {
+            return _dishes.Where(d => d.country == country).ToList();
+        }
+
+       
+        // Бизнес-функция: Получить блюда с весом до указанного предела
+        public List<Dish> GetDishesUnderGramLimit(int maxGrams)
+        {
+            if (maxGrams <= 0)
+            {
+                throw new ArgumentException("Лимит граммов должен быть положительным числом");
+            }
+
+            return _dishes
+                .Where(d => d.Grams <= maxGrams)
+                .OrderBy(d => d.Grams) // Сортировка по весу (по возрастанию)
+                .ToList();
+        }
+    }
 }

@@ -8,6 +8,10 @@ using Model;
 
 namespace Console1
 {
+    /// <summary>
+    /// Консольное приложение
+    /// работа с блюдами: создание, вывод, фильтрация..........................
+    /// </summary>
     class Program
     {
         static void Main(string[] args)
@@ -74,7 +78,7 @@ namespace Console1
 
         static void InitializeMenu(Logic logic)
         {
-            // Добавляем несколько блюд для примера
+          //пример меню
             logic.CreateDish("Оливье", 250, 200, DishCategory.Salad, Country.Russian);
             logic.CreateDish("Цезарь", 350, 180, DishCategory.Salad, Country.Italian);
             logic.CreateDish("Стейк", 1200, 350, DishCategory.MainCourse, Country.Eastern);
@@ -214,6 +218,22 @@ namespace Console1
 
         static void DeleteDish(Logic logic)
         {
+            Console.WriteLine("\n=== УДАЛЕНИЕ БЛЮДА ===");
+
+            var dishes = logic.GetAllDishes();
+            if (dishes.Count == 0)
+            {
+                Console.WriteLine("Меню пустое, нечего удалять!");
+                WaitForKey();
+                return;
+            }
+
+            Console.WriteLine("\nТекущее меню:");
+            foreach (var dish in dishes)
+            {
+                PrintDishInfo(dish);
+            }
+
             Console.Write("\nВведите ID блюда для удаления: ");
             if (int.TryParse(Console.ReadLine(), out int id))
             {
@@ -224,7 +244,7 @@ namespace Console1
                 }
                 else
                 {
-                    Console.WriteLine("Блюдо не найдено!");
+                    Console.WriteLine("Блюдо с таким ID не найдено!");
                 }
             }
             else
@@ -328,7 +348,7 @@ namespace Console1
             }
             WaitForKey();
         }
-
+        
         static void PrintDishInfo(Dish dish)
         {
             Console.WriteLine($"ID: {dish.Id}");

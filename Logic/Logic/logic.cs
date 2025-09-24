@@ -4,9 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-
 namespace Model
-{ 
+{
+    /// <summary>
+    /// Бизнес-логика работы с блюдами.
+    /// Содержит операции и методы фильтрации по категории, стране и весу.
+    /// </summary>
     public class Logic
     {
         private List<Dish> _dishes = new List<Dish>();
@@ -38,7 +41,6 @@ namespace Model
             return _dishes.FirstOrDefault(d => d.Id == id);
         }
 
-        // 3. ИЗМЕНЕНИЕ сущности
         public bool UpdateDish(int id, string name, decimal price, int grams, DishCategory category, Country country)
         {
             var dish = GetDishById(id);
@@ -54,7 +56,6 @@ namespace Model
             return true;
         }
 
-        // 4. УДАЛЕНИЕ сущности
         public bool DeleteDish(int id)
         {
             var dish = GetDishById(id);
@@ -65,7 +66,6 @@ namespace Model
             return true;
         }
 
-        // 5. БИЗНЕС-ФУНКЦИИ
         public List<Dish> GetDishesByCategory(DishCategory category)
         {
             return _dishes.Where(d => d.Category == category).ToList();
@@ -76,8 +76,9 @@ namespace Model
             return _dishes.Where(d => d.country == country).ToList();
         }
 
-       
-        // Бизнес-функция: Получить блюда с весом до указанного предела
+        /// <summary>
+        /// Возвращает список блюд, вес которых меньше или равен указанному пределу.
+        /// </summary>
         public List<Dish> GetDishesUnderGramLimit(int maxGrams)
         {
             if (maxGrams <= 0)
@@ -87,7 +88,23 @@ namespace Model
 
             return _dishes
                 .Where(d => d.Grams <= maxGrams)
-                .OrderBy(d => d.Grams) // Сортировка по весу (по возрастанию)
+                .OrderBy(d => d.Grams)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Возвращает список блюд, вес которых находится в заданном диапазоне (от min до max).
+        /// </summary>
+        public List<Dish> GetDishesByWeightRange(int minGrams, int maxGrams)
+        {
+            if (minGrams < 0 || maxGrams <= 0 || minGrams > maxGrams)
+            {
+                throw new ArgumentException("Некорректный диапазон веса.");
+            }
+
+            return _dishes
+                .Where(d => d.Grams >= minGrams && d.Grams <= maxGrams)
+                .OrderBy(d => d.Grams)
                 .ToList();
         }
     }

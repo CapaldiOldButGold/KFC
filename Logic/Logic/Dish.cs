@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace Model
 {
+    /// <summary>
+    /// Модель блюда. вся информация о блюде: название, цена, вес, категория и страна.
+    /// </summary>
+    
     public class Dish
     {
        
@@ -18,6 +22,10 @@ namespace Model
 
     }
 
+    /// <summary>
+    /// Категории блюд 
+    /// </summary>
+    
     public enum DishCategory
     {
         Breakfast,
@@ -26,6 +34,10 @@ namespace Model
         Dessert,
         Drink
     }
+
+    /// <summary>
+    /// Страны блюд
+    /// </summary>
     public enum Country
     {
         Russian,
